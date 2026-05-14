@@ -41,11 +41,6 @@ A simple calculator app built with Flutter and organized using Clean Architectur
 - Local history storage using `sqflite`.
 - Tabbed interface with calculator and history views.
 
-## 📸 Screenshots
 
-<p float="left">
-  <img src="assets/screenshots/home.jpg" width="250" />
-  <img src="assets/screenshots/history.jpg" width="250" />
-</p>
 
 
