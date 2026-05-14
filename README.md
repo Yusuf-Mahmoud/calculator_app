@@ -41,21 +41,11 @@ A simple calculator app built with Flutter and organized using Clean Architectur
 - Local history storage using `sqflite`.
 - Tabbed interface with calculator and history views.
 
-## Screenshots
+## 📸 Screenshots
 
-To show app screenshots on GitHub, add them to the project and reference them in this README.
-
-Example path:
-
-- `assets/screenshots/home.jpg`
-- `assets/screenshots/history.jpg`
-
-Markdown example:
-
-```md
-![Calculator Home](assets/screenshots/home.jpg)
-
-![Calculation History](assets/screenshots/history.jpg)
-```
+<p float="left">
+  <img src="assets/screenshots/home.jpg" width="250" />
+  <img src="assets/screenshots/history.jpg" width="250" />
+</p>
 
 
