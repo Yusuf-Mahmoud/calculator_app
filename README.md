@@ -1,17 +1,55 @@
-# calculator_app
+# Calculator App
 
-A new Flutter project.
+هذا المشروع هو تطبيق آلة حاسبة بسيط مبني باستخدام Flutter، وقد تم فصل الكود وفقًا لـ Clean Architecture.
 
-## Getting Started
+## بنية المشروع
 
-This project is a starting point for a Flutter application.
+- `lib/main.dart`
+  - نقطة الدخول إلى التطبيق.
+  - ينشئ `MaterialApp` ويعرض `CalculatorPage`.
 
-A few resources to get you started if this is your first Flutter project:
+- `lib/features/calculator/presentation/pages/calculator_page.dart`
+  - واجهة المستخدم (Presentation layer).
+  - يعرض شاشة الآلة الحاسبة ويستجيب لأحداث الضغط على الأزرار.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- `lib/features/calculator/presentation/controllers/calculator_controller.dart`
+  - منطق العرض والتعامل مع الحالة.
+  - يستخدم Use Case لمعالجة بيانات الأزرار.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/features/calculator/presentation/widgets/calc_button.dart`
+  - مكوّن الزر العام المستخدم في شبكات الأزرار.
+
+- `lib/features/calculator/domain/entities/calculator_state.dart`
+  - الكيان (Entity) الذي يصف حالة الآلة الحاسبة.
+
+- `lib/features/calculator/domain/usecases/calculate_button_usecase.dart`
+  - حالات الاستخدام (Use Case) التي تنفذ منطق الحساب.
+
+## كيف تم تقسيم Clean Architecture
+
+- Presentation: واجهة المستخدم وحالة الواجهة.
+- Domain: منطق الحساب والكيانات.
+- Data: لا توجد بيانات خارجية في هذا التطبيق البسيط، لذلك تم الاقتصار على Domain و Presentation.
+
+## تشغيل المشروع
+
+1. افتح المشروع في VS Code أو Android Studio.
+2. تأكد من تثبيت Flutter SDK.
+3. شغل الأمر:
+
+```bash
+flutter pub get
+flutter run
+```
+
+## اختبار التطبيق
+
+لا يوجد اختبارات مخصصة في الوقت الحالي، لكن يمكنك إضافة وحدات اختبار على الشكل التالي:
+
+- اختبار `CalculateButtonUseCase` في `lib/features/calculator/domain/usecases/`
+- اختبار `CalculatorController` في `lib/features/calculator/presentation/controllers/`
+
+## ملاحظات
+
+- تم فصل منطق الحساب عن واجهة المستخدم لتسهيل الصيانة.
+- أي تطور لميزات جديدة يمكن إضافته في المجال (`domain`) بدون تعديل واجهة العرض مباشرة.
