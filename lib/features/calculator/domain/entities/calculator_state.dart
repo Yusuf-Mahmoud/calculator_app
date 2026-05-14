@@ -1,46 +1,40 @@
 class CalculatorState {
   final String display;
   final String expression;
-  final double firstOperand;
-  final String operator;
-  final bool waitingForSecond;
-  final bool justEvaluated;
+  final bool justCalculated;
+  final bool waitingForOperand;
 
   const CalculatorState({
     required this.display,
     required this.expression,
-    required this.firstOperand,
-    required this.operator,
-    required this.waitingForSecond,
-    required this.justEvaluated,
+    required this.justCalculated,
+    required this.waitingForOperand,
   });
 
   factory CalculatorState.initial() {
     return const CalculatorState(
       display: '0',
       expression: '',
-      firstOperand: 0,
-      operator: '',
-      waitingForSecond: false,
-      justEvaluated: false,
+      justCalculated: false,
+      waitingForOperand: false,
     );
   }
 
   CalculatorState copyWith({
     String? display,
     String? expression,
-    double? firstOperand,
-    String? operator,
-    bool? waitingForSecond,
-    bool? justEvaluated,
+    bool? justCalculated,
+    bool? waitingForOperand,
   }) {
     return CalculatorState(
       display: display ?? this.display,
       expression: expression ?? this.expression,
-      firstOperand: firstOperand ?? this.firstOperand,
-      operator: operator ?? this.operator,
-      waitingForSecond: waitingForSecond ?? this.waitingForSecond,
-      justEvaluated: justEvaluated ?? this.justEvaluated,
+      justCalculated: justCalculated ?? this.justCalculated,
+      waitingForOperand: waitingForOperand ?? this.waitingForOperand,
     );
+  }
+
+  String get fullExpression {
+    return expression.isEmpty ? display : '$expression$display';
   }
 }
